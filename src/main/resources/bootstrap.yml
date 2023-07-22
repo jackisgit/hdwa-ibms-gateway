@@ -1,0 +1,17 @@
+server:
+  port: 9801
+
+spring:
+  application:
+    name: ibms-gateway-server
+
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  metrics:
+    tags:
+      application: ${spring.application.name}
