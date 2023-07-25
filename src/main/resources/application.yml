@@ -25,7 +25,9 @@ spring:
 
 redxun:
   swagger-agg:
-    generate-routes: user,bpm,system,portal,form,uaa,baseData,train
+    generate-routes: ibms-config
+
+#    generate-routes: user,bpm,system,portal,form,uaa,baseData,train,ibms-config
   #配置tokenstore
   oauth2:
     token:
