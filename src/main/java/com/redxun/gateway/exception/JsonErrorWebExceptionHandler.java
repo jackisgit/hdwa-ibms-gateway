@@ -1,5 +1,6 @@
 package com.redxun.gateway.exception;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.web.ErrorProperties;
 import org.springframework.boot.autoconfigure.web.ResourceProperties;
@@ -17,6 +18,7 @@ import java.util.Map;
 /**
  * 自定义异常处理
  */
+@Slf4j
 public class JsonErrorWebExceptionHandler extends DefaultErrorWebExceptionHandler {
     @Autowired
     private GatewayExceptionHandlerAdvice gatewayExceptionHandlerAdvice;
@@ -37,6 +39,7 @@ public class JsonErrorWebExceptionHandler extends DefaultErrorWebExceptionHandle
 
     /**
      * 指定响应处理方法为JSON处理的方法
+     *
      * @param errorAttributes
      */
     @Override
@@ -46,6 +49,7 @@ public class JsonErrorWebExceptionHandler extends DefaultErrorWebExceptionHandle
 
     /**
      * 根据code获取对应的HttpStatus
+     *
      * @param errorAttributes
      */
     @Override
@@ -87,6 +91,7 @@ public class JsonErrorWebExceptionHandler extends DefaultErrorWebExceptionHandle
         boolean includeStackTrace = isIncludeStackTrace(request, MediaType.ALL);
         Map<String, Object> error = getErrorAttributes(request, includeStackTrace);
         Throwable throwable = getError(request);
+        log.error("error uri：{}", request.uri());
         return ServerResponse.status(super.getHttpStatus(error))
                 .contentType(MediaType.APPLICATION_JSON_UTF8)
                 .body(BodyInserters.fromValue(gatewayExceptionHandlerAdvice.handle(throwable)));

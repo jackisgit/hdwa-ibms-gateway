@@ -37,6 +37,11 @@ redxun:
     ignore:
       # 忽略认证的地址
       httpUrls: >
+        /ws-ibms-alarm/**,
+        /api-ibms-dmp/openApi/**,
+        /api-ibms-monitor/openApi/**,
+        /api-ibms-alarm/openApi/**,
+        /api-ibms-config/config/core/projectRelation/**,
         /api-wandaoa/webservice/**,
         /api-message/message/core/osMsg/sendMessage,
         /api-exuaa/oauth/**,

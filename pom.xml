@@ -10,7 +10,7 @@
 
     <artifactId>hdwa-ibms-gateway</artifactId>
     <description>spring cloud gateway网关</description>
-    <name>hdwa-ibms-gateway-${project.version}</name>
+    <name>hdwa-ibms-gateway</name>
 
     <properties>
         <!--依赖输出目录-->
