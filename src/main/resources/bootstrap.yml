@@ -5,13 +5,13 @@ spring:
   application:
     name: ibms-gateway-server
 
-
-
 management:
   endpoints:
+    enabled: false
     web:
       exposure:
-        include: '*'
+        exclude: "mappings"
+
   metrics:
     tags:
       application: ${spring.application.name}
