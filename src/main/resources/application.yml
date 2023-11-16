@@ -41,6 +41,8 @@ redxun:
         /api-ibms-dmp/openApi/**,
         /api-ibms-monitor/openApi/**,
         /api-ibms-alarm/openApi/**,
+        /api-ibms-config/openApi/**,
+        /api-task/openApi/**,
         /api-ibms-config/config/core/projectRelation/**,
         /api-wandaoa/webservice/**,
         /api-message/message/core/osMsg/sendMessage,
