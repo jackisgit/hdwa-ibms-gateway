@@ -30,10 +30,10 @@ public class RequestStatisticsFilter implements GlobalFilter, Ordered {
         Map<String, String> headers = request.getHeaders().toSingleValueMap();
         UserAgent userAgent = UserAgent.parseUserAgentString(headers.get("User-Agent"));
         //埋点
-        PointUtil.debug("1", "request-statistics",
-                "ip=" + ReactiveAddrUtil.getRemoteAddr(request)
-                        + "&browser=" + userAgent.getBrowser()
-                        + "&operatingSystem=" + userAgent.getOperatingSystem());
+//        PointUtil.debug("1", "request-statistics",
+//                "ip=" + ReactiveAddrUtil.getRemoteAddr(request)
+//                        + "&browser=" + userAgent.getBrowser()
+//                        + "&operatingSystem=" + userAgent.getOperatingSystem());
 
         return chain.filter(exchange);
     }

@@ -10,8 +10,10 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.util.ObjectUtils;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.reactivestreams.Publisher;
@@ -92,10 +94,10 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
         if (request.getHeaders().getContentType() != null) {
             gatewayLog.setRequestContentType(request.getHeaders().getContentType().toString());
         }
-
-        if(mediaType != null && (MediaType.APPLICATION_FORM_URLENCODED.isCompatibleWith(mediaType) || MediaType.APPLICATION_JSON.isCompatibleWith(mediaType))){
+        log.info("请求日志，接口：{}，参数：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
+        if (mediaType != null && (MediaType.APPLICATION_FORM_URLENCODED.isCompatibleWith(mediaType) || MediaType.APPLICATION_JSON.isCompatibleWith(mediaType))) {
             return writeBodyLog(exchange, chain, gatewayLog);
-        }else{
+        } else {
             return writeBasicLog(exchange, chain, gatewayLog);
         }
 
@@ -110,13 +112,13 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
     /**
      * 获取路由信息
+     *
      * @param exchange
      * @return
      */
     private Route getGatewayRoute(ServerWebExchange exchange) {
         return exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
     }
-
 
 
     private Mono<Void> writeBasicLog(ServerWebExchange exchange, GatewayFilterChain chain, GatewayLog gatewayLog) {
@@ -146,16 +148,17 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
     /**
      * 解决 request body 只能读取一次问题，
      * 参考: org.springframework.cloud.gateway.filter.factory.rewrite.ModifyRequestBodyGatewayFilterFactory
+     *
      * @param exchange
      * @param chain
      * @param gatewayLog
      * @return
      */
     private Mono<Void> writeBodyLog(ServerWebExchange exchange, GatewayFilterChain chain, GatewayLog gatewayLog) {
-        ServerRequest serverRequest = ServerRequest.create(exchange,messageReaders);
+        ServerRequest serverRequest = ServerRequest.create(exchange, messageReaders);
 
         Mono<String> modifiedBody = serverRequest.bodyToMono(String.class)
-                .flatMap(body ->{
+                .flatMap(body -> {
                     gatewayLog.setRequestBody(body);
                     return Mono.just(body);
                 });
@@ -170,7 +173,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
         CachedBodyOutputMessage outputMessage = new CachedBodyOutputMessage(exchange, headers);
 
-        return bodyInserter.insert(outputMessage,new BodyInserterContext())
+        return bodyInserter.insert(outputMessage, new BodyInserterContext())
                 .then(Mono.defer(() -> {
                     // 重新封装请求
                     ServerHttpRequest decoratedRequest = requestDecorate(exchange, headers, outputMessage);
@@ -188,9 +191,9 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
     }
 
 
-
     /**
      * 打印日志
+     *
      * @param gatewayLog 网关日志
      */
     private void writeAccessLog(GatewayLog gatewayLog) {
@@ -198,9 +201,9 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
     }
 
 
-
     /**
      * 请求装饰器，重新计算 headers
+     *
      * @param exchange
      * @param headers
      * @param outputMessage
@@ -278,7 +281,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             // 释放掉内存
                             DataBufferUtils.release(join);
                             String responseResult = new String(content, StandardCharsets.UTF_8);
-
+                            log.info("响应日志，接口：{},结果：{}", gatewayLog.getRequestPath(), responseResult);
                             gatewayLog.setResponseData(responseResult);
 
                             return bufferFactory.wrap(content);
@@ -294,6 +297,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
     /**
      * 将map参数转换成url参数
+     *
      * @param map
      * @return
      */
