@@ -1,6 +1,8 @@
 package com.redxun.gateway.filter;
 
+import brave.Tracer;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import com.redxun.gateway.utils.ReactiveAddrUtil;
 import com.redxun.log.model.GatewayLog;
 import com.redxun.log.model.GatewayLogEvent;
@@ -11,6 +13,7 @@ import org.springframework.util.ObjectUtils;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -60,6 +63,9 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
     // 自定义请求头，转发之前删除自定义请求头
     private static final List<String> CUSTOM_HEADERS = Arrays.asList("sign", "timestamp", "random", "Request-Origin-App");
+
+    @Autowired
+    private Tracer tracer;
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -281,10 +287,15 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             // 释放掉内存
                             DataBufferUtils.release(join);
                             String responseResult = new String(content, StandardCharsets.UTF_8);
-                            log.info("响应日志，接口：{},结果：{}", gatewayLog.getRequestPath(), responseResult);
-                            gatewayLog.setResponseData(responseResult);
 
-                            return bufferFactory.wrap(content);
+                            JSONObject result = JSONObject.parseObject(new String(content, Charset.forName("UTF-8")));
+                            //返回结果新增traceeId
+                            result.put("traceId", tracer.currentSpan().context().traceIdString());
+                            log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
+                            return bufferFactory.wrap(result.toJSONString().getBytes());
+
+//                            gatewayLog.setResponseData(responseResult);
+//                            return bufferFactory.wrap(content);
                         }));
                     }
                 }
