@@ -1,30 +1,21 @@
 package com.redxun.gateway.filter;
 
-import brave.Tracer;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.gateway.utils.ReactiveAddrUtil;
 import com.redxun.log.model.GatewayLog;
 import com.redxun.log.model.GatewayLogEvent;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.gateway.filter.factory.rewrite.CachedBodyOutputMessage;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.util.ObjectUtils;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
-
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
-
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.reactivestreams.Publisher;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
+import org.springframework.cloud.gateway.filter.factory.rewrite.CachedBodyOutputMessage;
 import org.springframework.cloud.gateway.route.Route;
 import org.springframework.cloud.gateway.support.BodyInserterContext;
 import org.springframework.cloud.gateway.support.ServerWebExchangeUtils;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.Ordered;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferFactory;
@@ -40,11 +31,18 @@ import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.http.server.reactive.ServerHttpResponseDecorator;
 import org.springframework.stereotype.Component;
 import org.springframework.util.MultiValueMap;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.reactive.function.BodyInserter;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.server.HandlerStrategies;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.server.ServerWebExchange;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 
 @Slf4j
@@ -63,9 +61,6 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
     // 自定义请求头，转发之前删除自定义请求头
     private static final List<String> CUSTOM_HEADERS = Arrays.asList("sign", "timestamp", "random", "Request-Origin-App");
-
-    @Autowired
-    private Tracer tracer;
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -290,7 +285,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
 
                             JSONObject result = JSONObject.parseObject(new String(content, Charset.forName("UTF-8")));
                             //返回结果新增traceeId
-                            result.put("traceId", tracer.currentSpan().context().traceIdString());
+                            result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
                             log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
                             return bufferFactory.wrap(result.toJSONString().getBytes());
 
