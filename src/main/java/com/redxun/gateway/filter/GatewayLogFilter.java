@@ -284,14 +284,14 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             String responseResult = new String(content, StandardCharsets.UTF_8);
                             log.info("接口返回数据:{}", responseResult);
 
-                            JSONObject result = JSONObject.parseObject(responseResult);
-                            //返回结果新增traceeId
-                            result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
-                            log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
-                            return bufferFactory.wrap(result.toJSONString().getBytes());
+//                            JSONObject result = JSONObject.parseObject(responseResult);
+//                            //返回结果新增traceeId
+//                            result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
+//                            log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
+//                            return bufferFactory.wrap(result.toJSONString().getBytes());
 
-//                            gatewayLog.setResponseData(responseResult);
-//                            return bufferFactory.wrap(content);
+                            gatewayLog.setResponseData(responseResult);
+                            return bufferFactory.wrap(content);
                         }));
                     }
                 }
