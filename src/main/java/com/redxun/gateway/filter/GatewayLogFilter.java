@@ -95,7 +95,9 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
         if (request.getHeaders().getContentType() != null) {
             gatewayLog.setRequestContentType(request.getHeaders().getContentType().toString());
         }
-        log.info("请求日志，接口：{}，参数：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
+        log.info("请求日志，接口：{}", gatewayLog.getRequestPath());
+
+        //log.info("请求日志，接口：{}，参数：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
         if (mediaType != null && (MediaType.APPLICATION_FORM_URLENCODED.isCompatibleWith(mediaType) || MediaType.APPLICATION_JSON.isCompatibleWith(mediaType))) {
             return writeBodyLog(exchange, chain, gatewayLog);
         } else {
