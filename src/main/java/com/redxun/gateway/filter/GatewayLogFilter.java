@@ -2,6 +2,7 @@ package com.redxun.gateway.filter;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.common.utils.ExceptionUtil;
 import com.redxun.gateway.utils.ReactiveAddrUtil;
 import com.redxun.log.model.GatewayLog;
 import com.redxun.log.model.GatewayLogEvent;
@@ -95,9 +96,8 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
         if (request.getHeaders().getContentType() != null) {
             gatewayLog.setRequestContentType(request.getHeaders().getContentType().toString());
         }
-        log.info("请求日志，接口：{}", gatewayLog.getRequestPath());
 
-        //log.info("请求日志，接口：{}，参数：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
+        log.info("请求日志，接口：{}，参数：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
         if (mediaType != null && (MediaType.APPLICATION_FORM_URLENCODED.isCompatibleWith(mediaType) || MediaType.APPLICATION_JSON.isCompatibleWith(mediaType))) {
             return writeBodyLog(exchange, chain, gatewayLog);
         } else {
@@ -284,16 +284,19 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             // 释放掉内存
                             DataBufferUtils.release(join);
                             String responseResult = new String(content, StandardCharsets.UTF_8);
-                            log.info("接口返回数据:{}", responseResult);
-
-//                            JSONObject result = JSONObject.parseObject(responseResult);
-//                            //返回结果新增traceeId
-//                            result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
-//                            log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
-//                            return bufferFactory.wrap(result.toJSONString().getBytes());
-
                             gatewayLog.setResponseData(responseResult);
-                            return bufferFactory.wrap(content);
+
+                            try {
+                                JSONObject result = JSONObject.parseObject(responseResult);
+                                //返回结果新增traceeId
+                                result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
+                                log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
+                                return bufferFactory.wrap(result.toJSONString().getBytes());
+                            } catch (Exception ex) {
+                                log.info("响应日志，接口：{}, 结果：{}", gatewayLog.getRequestPath(), responseResult);
+                                return bufferFactory.wrap(content);
+                            }
+
                         }));
                     }
                 }
