@@ -51,7 +51,7 @@ public class NacosRouteDefinitionRepository implements RouteDefinitionRepository
             List<RouteDefinition> routeDefinitions = getListByStr(content);
             return Flux.fromIterable(routeDefinitions);
         } catch (NacosException e) {
-            log.error("getRouteDefinitions by nacos error", e);
+            log.warn("getRouteDefinitions by nacos error", e);
         }
         return Flux.fromIterable(CollUtil.newArrayList());
     }
@@ -117,7 +117,7 @@ public class NacosRouteDefinitionRepository implements RouteDefinitionRepository
             String json= JSONObject.toJSONString(routeDefinitions);
             configService.publishConfig(SCG_DATA_ID,SCG_GROUP_ID,json);
         } catch (NacosException e) {
-            log.error("getRouteDefinitions by nacos error", e);
+            log.warn("getRouteDefinitions by nacos error", e);
         }
         return Mono.empty()   ;
     }

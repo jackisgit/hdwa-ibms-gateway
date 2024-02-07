@@ -71,7 +71,7 @@ public class GatewayExceptionHandlerAdvice {
     @ExceptionHandler(value = {InvalidTokenException.class})
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public JsonResult invalidTokenHandle(InvalidTokenException ex) {
-        log.error("InvalidTokenException:{}", ex.getMessage());
+        log.warn("InvalidTokenException:{}", ex.getMessage());
         return JsonResult.Fail(HttpStatus.UNAUTHORIZED.value(),"令牌过期！",ex.getMessage());
     }
 
@@ -84,7 +84,7 @@ public class GatewayExceptionHandlerAdvice {
     @ExceptionHandler(value = {SignatureException.class})
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public JsonResult signHandle(SignatureException ex) {
-        log.error("SignatureException:{}", ex.getMessage());
+        log.warn("SignatureException:{}", ex.getMessage());
         return JsonResult.Fail(HttpStatus.UNAUTHORIZED.value(),"校验失败！",ex.getMessage());
     }
 

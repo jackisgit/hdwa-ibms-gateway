@@ -58,17 +58,17 @@ public class HttpTokenRequestFilter implements GlobalFilter, Ordered {
         if (isConTianUrl) {
             MultiValueMap<String, String> queryParams = serverHttpRequest.getQueryParams();
             if (BeanUtil.isEmpty(queryParams)) {
-                log.error("---HttpTokenRequestFilter.filter is error : accessToken is null");
+                log.warn("---HttpTokenRequestFilter.filter is error : accessToken is null");
                 throw new IllegalStateException("Invalid URI query: accessToken is null");
             }
             String accessToken = queryParams.getFirst("accessToken");
             if (StringUtils.isEmpty(accessToken)) {
-                log.error("---HttpTokenRequestFilter.filter is error : accessToken is null");
+                log.warn("---HttpTokenRequestFilter.filter is error : accessToken is null");
                 throw new IllegalStateException("Invalid URI query: accessToken is null");
             }
             JPaasUser loginUser = SysUserUtil.getLoginUser(accessToken);
             if (BeanUtil.isEmpty(loginUser)) {
-                log.error("---HttpTokenRequestFilter.filter is error : accessToken is invalid !");
+                log.warn("---HttpTokenRequestFilter.filter is error : accessToken is invalid !");
                 throw new IllegalStateException("Invalid URI query: accessToken is invalid !");
             }
         }

@@ -44,19 +44,19 @@ public class CustomAuthenticationManager implements ReactiveAuthenticationManage
                     //tokenStore.readAuthentication(accessToken);
                     //不存在，则表示Token不合法
                     if (accessToken == null) {
-                        log.error(" token is null");
+                        log.warn(" token is null");
                         return Mono.error(new InvalidTokenException("tokenInvalid"));
                     }
 
                     //获取认证对象
                     OAuth2Authentication result = tokenStore.readAuthentication(accessToken);
                     if (result == null || !result.isAuthenticated()) { //认证不通过，则抛出令牌不合法
-                        log.error(" result is null");
+                        log.warn(" result is null");
                         return Mono.error(new InvalidTokenException("tokenInvalid"));
                     }
 
                     if (accessToken.isExpired()) {//Token过期了
-                        log.error(" token is expired");
+                        log.warn(" token is expired");
                         tokenStore.removeAccessToken(accessToken);
                         return Mono.error(new InvalidTokenException("tokenExpried"));
                     }
