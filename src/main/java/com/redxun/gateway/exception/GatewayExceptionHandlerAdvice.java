@@ -28,7 +28,7 @@ public class GatewayExceptionHandlerAdvice {
      */
     @ExceptionHandler(value = {Exception.class})
     public JsonResult handle(Throwable throwable) {
-        log.error(throwable.getMessage());
+        log.warn(throwable.getMessage());
         //统一异常的处理入口
         if (throwable instanceof SignatureException) {
             return signHandle((SignatureException) throwable);

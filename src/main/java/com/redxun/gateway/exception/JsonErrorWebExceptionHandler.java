@@ -91,7 +91,7 @@ public class JsonErrorWebExceptionHandler extends DefaultErrorWebExceptionHandle
         boolean includeStackTrace = isIncludeStackTrace(request, MediaType.ALL);
         Map<String, Object> error = getErrorAttributes(request, includeStackTrace);
         Throwable throwable = getError(request);
-        log.error("error uri：{},错误信息:{}", request.uri(), throwable.getStackTrace());
+        log.warn("错误 uri：{},错误信息:{}", request.uri(), throwable.getStackTrace());
         return ServerResponse.status(super.getHttpStatus(error))
                 .contentType(MediaType.APPLICATION_JSON_UTF8)
                 .body(BodyInserters.fromValue(gatewayExceptionHandlerAdvice.handle(throwable)));
