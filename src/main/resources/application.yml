@@ -244,6 +244,8 @@ hystrix:
         isolation:
           thread:
             timeoutInMilliseconds: 1000
+ribbon:
+  ServerListRefreshInterval: 1000
 logging:
   level:
     root: info
