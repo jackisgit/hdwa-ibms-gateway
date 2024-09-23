@@ -19,21 +19,19 @@ import java.util.Map;
  * @author yjy
  * @date 2019/10/7
  * <p>
- *
- *
  */
 @Component
 public class RequestStatisticsFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        ServerHttpRequest request = exchange.getRequest();
-        Map<String, String> headers = request.getHeaders().toSingleValueMap();
-        UserAgent userAgent = UserAgent.parseUserAgentString(headers.get("User-Agent"));
+        //   ServerHttpRequest request = exchange.getRequest();
+        //    Map<String, String> headers = request.getHeaders().toSingleValueMap();
+        //     UserAgent userAgent = UserAgent.parseUserAgentString(headers.get("User-Agent"));
         //埋点
-//        PointUtil.debug("1", "request-statistics",
-//                "ip=" + ReactiveAddrUtil.getRemoteAddr(request)
-//                        + "&browser=" + userAgent.getBrowser()
-//                        + "&operatingSystem=" + userAgent.getOperatingSystem());
+        //        PointUtil.debug("1", "request-statistics",
+        //                "ip=" + ReactiveAddrUtil.getRemoteAddr(request)
+        //                        + "&browser=" + userAgent.getBrowser()
+        //                        + "&operatingSystem=" + userAgent.getOperatingSystem());
 
         return chain.filter(exchange);
     }
