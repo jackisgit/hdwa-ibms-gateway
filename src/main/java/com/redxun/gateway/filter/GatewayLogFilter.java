@@ -82,7 +82,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
         gatewayLog.setTargetServer(route.getUri().toString());
         gatewayLog.setStartTime(new Date().getTime());
         gatewayLog.setIp(ipAddress);
-        gatewayLog.setRouteConfig(JSON.toJSONString(route));
+        //gatewayLog.setRouteConfig(JSON.toJSONString(route));
         Map<String, Object> headers = new HashMap<>();
         for (String key : request.getHeaders().keySet()) {
             headers.put(key, request.getHeaders().getFirst(key));
@@ -282,7 +282,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             // 释放掉内存
                             DataBufferUtils.release(join);
                             String responseResult = new String(content, StandardCharsets.UTF_8);
-                            gatewayLog.setResponseData(responseResult);
+                            //gatewayLog.setResponseData(responseResult);
 
                             //边端广场调用不加traceId
                             if (gatewayLog.getRequestPath().contains("openApi")) {
