@@ -17,10 +17,9 @@ public class GatewayLogMonitor {
     @Async("lazyTraceExecutor")
     @EventListener(value = GatewayLogEvent.class)
     public GatewayLogEvent addGatewayLogEvent(GatewayLogEvent event) {
-        GatewayLog gatewayLog = event.getGatewayLog();
+        //GatewayLog gatewayLog = event.getGatewayLog();
         //应该把数据格式化的存储到第三方系统
         //PointUtil.debug(IdGenerator.getIdStr(),"info", JSONObject.toJSONString(gatewayLog));
-        log.error("请求异常:{}", JSONObject.toJSONString(gatewayLog));
         return event;
     }
 }
