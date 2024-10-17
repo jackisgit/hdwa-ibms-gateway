@@ -37,7 +37,7 @@ redxun:
     ignore:
       # 忽略认证的地址
       httpUrls: >
-        /api-xf-fire/time-task/pressureLinkPumpOutTimeShortNote,
+        /api-xf-fire/time-task/**,
         /api-xf-fire/message-log/expectionNode,
         /ws-ibms-alarm/**,
         /api-ibms-dmp/openApi/**,
