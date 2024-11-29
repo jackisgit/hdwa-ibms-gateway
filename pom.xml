@@ -4,9 +4,9 @@
     <parent>
         <groupId>com.redxun</groupId>
         <artifactId>jpaas-ibms</artifactId>
+        <relativePath>/poms/pom.xml</relativePath>
         <version>6.7.1-SNAPSHOT</version>
     </parent>
-
 
     <artifactId>hdwa-ibms-gateway</artifactId>
     <description>spring cloud gateway网关</description>
