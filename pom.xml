@@ -13,11 +13,11 @@
 
     <properties>
         <!--依赖输出目录-->
-        <output.dependence.file.path>../release/lib/</output.dependence.file.path>
+        <output.dependence.file.path>./release/lib/</output.dependence.file.path>
         <!--jar输出目录-->
-        <output.jar.file.path>../release/fastjar/</output.jar.file.path>
+        <output.jar.file.path>./release/fastjar/</output.jar.file.path>
         <!--配置文件输出目录-->
-        <output.resource.file.path>../release/conf/jpaas/gateway/</output.resource.file.path>
+        <output.resource.file.path>./release/conf/jpaas/gateway/</output.resource.file.path>
     </properties>
 
 
