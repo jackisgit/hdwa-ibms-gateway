@@ -258,7 +258,13 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                     gatewayLog.setEndTime(responseTime.getTime());
                     // 计算执行时间
                     long executeTime = (responseTime.getTime() - gatewayLog.getStartTime());
-
+                    if (executeTime > 1000) {
+                        gatewayLog.setResponseTime("slow response");
+                        if (executeTime > 2000) {
+                            gatewayLog.setResponseTime("slow response more");
+                        }
+                    }
+                    
                     gatewayLog.setExecuteTime(executeTime);
                     gatewayLog.setStatus(response.getStatusCode().value() == 200 ? "成功" : "失败");
 
