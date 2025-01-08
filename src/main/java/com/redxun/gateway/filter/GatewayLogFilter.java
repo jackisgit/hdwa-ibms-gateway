@@ -264,7 +264,7 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                             gatewayLog.setResponseTime("slow response more");
                         }
                     }
-                    
+
                     gatewayLog.setExecuteTime(executeTime);
                     gatewayLog.setStatus(response.getStatusCode().value() == 200 ? "成功" : "失败");
 
@@ -300,11 +300,11 @@ public class GatewayLogFilter implements GlobalFilter, Ordered {
                                 //返回结果新增traceeId
                                 result.put("traceId", JSONObject.parseObject(gatewayLog.getHeaders()).getString("x-traceId-header"));
 //                                log.info("请求日志，接口：{}, 参数:{}, 结果：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog), responseResult);
-                                log.info("请求日志，接口：{}, result:{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
+                                log.info("请求日志，接口：{}, 耗时：{}", gatewayLog.getRequestPath(), executeTime);
                                 return bufferFactory.wrap(result.toJSONString().getBytes());
                             } catch (Exception ex) {
 //                                log.info("请求日志，接口：{}, 参数:{}, 结果：{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog), responseResult);
-                                log.info("请求日志，接口：{}, result:{}", gatewayLog.getRequestPath(), JSON.toJSONString(gatewayLog));
+                                log.info("请求日志，接口：{}, 耗时：{}", gatewayLog.getRequestPath(), executeTime);
                                 return bufferFactory.wrap(content);
                             }
 
