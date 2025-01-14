@@ -10,7 +10,7 @@ spring:
         pool:
           maxIdleTime: 30000
         connect-timeout: 5000
-        response-timeout: 10s
+        response-timeout: 20s
     stream:
       default-binder: kafka
 
