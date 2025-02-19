@@ -109,6 +109,7 @@ redxun:
         /api-system/system/core/sysFile/public/download/**,
         /api-system/system/core/sysSiteSetting/getConfig/**,
         /api-system/system/core/sysQrCodeShare/qr/*,
+        /api-system/system/core/sysFile/previewPublicFile/**,
         /api-ureport/ureport2/core/ureportFile/doExport,
         /api-bpm/bpm/core/bpmDef/getImageByInstId/**,
         /api-form/form/core/formPdfTemplate/getQrCode/**,
