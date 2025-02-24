@@ -123,7 +123,8 @@ redxun:
         /api-screen/api/auth/login,
         /api-datart/v1/sys/info,
         /api-datart/v1/tpa/getOauth2Clients,
-        /api-datart/v1/users/login
+        /api-datart/v1/users/login,
+        /environment-quality-manage-hdwa/**
 
       # 忽略xss攻击地址
       xssUrls: >
