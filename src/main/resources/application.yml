@@ -1,4 +1,6 @@
 spring:
+  codec:
+    max-in-memory-size: 2MB
   cloud:
     gateway:
       discovery:
@@ -11,8 +13,7 @@ spring:
           maxIdleTime: 30000
     stream:
       default-binder: kafka
-  codec:
-    max-in-memory-size: 1048576
+
 #    sentinel:
 #      datasource.ds1.nacos:
 #        server-addr: ${zlt.nacos.server-addr}
