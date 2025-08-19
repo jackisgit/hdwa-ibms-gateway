@@ -43,6 +43,7 @@ redxun:
         /ws-ibms-alarm/**,
         /api-ibms-dmp/openApi/**,
         /api-ibms-monitor/openApi/**,
+        /api-ibms-monitor/monitor/core/staticFiles/checking,
         /api-ibms-alarm/openApi/**,
         /api-ibms-config/openApi/**,
         /api-task/openApi/**,
