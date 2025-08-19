@@ -41,9 +41,11 @@ redxun:
       httpUrls: >
         /api-xf-fire/time-task/**,
         /api-xf-fire/message-log/expectionNode,
+        /api-xf-fire/dataSync/queryDeviceInfoByDtuNo,
         /ws-ibms-alarm/**,
         /api-ibms-dmp/openApi/**,
         /api-ibms-monitor/openApi/**,
+        /api-ibms-monitor/monitor/core/staticFiles/checking,
         /api-ibms-alarm/openApi/**,
         /api-ibms-config/openApi/**,
         /api-task/openApi/**,
