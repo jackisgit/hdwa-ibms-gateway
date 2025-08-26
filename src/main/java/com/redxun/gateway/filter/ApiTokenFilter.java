@@ -61,7 +61,8 @@ public class ApiTokenFilter implements GlobalFilter, Ordered {
         String appId="local";
         ServerHttpResponse response=exchange.getResponse();
         //token存在的情况
-        if(StringUtils.isNotEmpty(token)){
+        // TODO: 2025/8/26 暂时关闭sdk token验证
+        if(StringUtils.isNotEmpty(token) || reqUrl.contains("/staticFiles/checking".toLowerCase())){
             /**验证黑白名单*/
             //获取客户端授权id
             String id = AppTokenUtil.getAppId(token);
