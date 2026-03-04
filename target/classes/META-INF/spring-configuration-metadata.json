@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "name": "redxun.swagger-agg",
+      "type": "com.redxun.gateway.swagger.SwaggerAggProperties",
+      "sourceType": "com.redxun.gateway.swagger.SwaggerAggProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "redxun.swagger-agg.api-docs-path",
+      "type": "java.lang.String",
+      "description": "Swagger返回JSON文档的接口路径（全局配置）",
+      "sourceType": "com.redxun.gateway.swagger.SwaggerAggProperties"
+    },
+    {
+      "name": "redxun.swagger-agg.generate-routes",
+      "type": "java.util.Set<java.lang.String>",
+      "description": "自动生成文档的路由名称，设置了generateRoutes之后，ignoreRoutes不生效",
+      "sourceType": "com.redxun.gateway.swagger.SwaggerAggProperties"
+    },
+    {
+      "name": "redxun.swagger-agg.ignore-routes",
+      "type": "java.util.Set<java.lang.String>",
+      "description": "不自动生成文档的路由名称，设置了generateRoutes之后，本配置不生效",
+      "sourceType": "com.redxun.gateway.swagger.SwaggerAggProperties"
+    },
+    {
+      "name": "redxun.swagger-agg.swagger-version",
+      "type": "java.lang.String",
+      "description": "Swagger文档版本（全局配置）",
+      "sourceType": "com.redxun.gateway.swagger.SwaggerAggProperties"
+    }
+  ],
+  "hints": []
+}
